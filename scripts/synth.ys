@@ -1,0 +1,6 @@
+# Xilinx 7-series synthesis of the JTAG logic, without the memory BIST engine
+read_verilog rtl/jtag_tap.v rtl/boundary_scan.v rtl/bist_access.v rtl/jtag_chip.v
+read_verilog -lib rtl/mbist/mbist_wrapper.v
+synth_xilinx -top jtag_chip -flatten -noiopad -noclkbuf
+select -assert-none t:LD*
+tee -o build/area.txt stat
